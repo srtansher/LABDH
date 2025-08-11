@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda 2030 e os ODS hoje - Relações Internacionais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .ods-card {
+            transition: all 0.3s ease;
+        }
+        
+        .ods-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .brasil-map {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+        }
+        
+        .estado {
+            stroke: #ffffff;
+            stroke-width: 2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        .estado:hover {
+            stroke-width: 3;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            transform: scale(1.02);
+            transform-origin: center;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            max-width: 300px;
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            background-color: #EBF8FF;
+            border-color: #3B82F6;
+        }
+        
+        .quiz-option.correct {
+            background-color: #D1FAE5;
+            border-color: #10B981;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #FEE2E2;
+            border-color: #EF4444;
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+    </head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 text-white shadow-2xl">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-6">
+                    <div class="floating-icon text-5xl">🌍</div>
+                    <div>
+                        <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Agenda 2030 e os ODS hoje</h1>
+                        <p class="text-gray-300 text-lg">Relações Internacionais</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="hover:text-blue-400 transition-all duration-300 font-medium">Início</a>
+                    <a href="#ods" class="hover:text-blue-400 transition-all duration-300 font-medium">ODS</a>
+                    <a href="#mapa" class="hover:text-blue-400 transition-all duration-300 font-medium">Mapa Brasil</a>
+                    <a href="#interativo" class="hover:text-blue-400 transition-all duration-300 font-medium">Interativo</a>
+                    <a href="#quiz" class="hover:text-blue-400 transition-all duration-300 font-medium">Quiz</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800 text-white py-32 overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+            <div class="absolute top-40 right-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-2000"></div>
+            <div class="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-4000"></div>
+        </div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="text-6xl md:text-7xl font-bold mb-8 bg-gradient-to-r from-white via-blue-200 to-purple-200 bg-clip-text text-transparent">
+                Transformando nosso mundo
+            </h2>
+            <p class="text-xl md:text-2xl mb-12 max-w-4xl mx-auto text-gray-200 leading-relaxed">
+                Explore os Objetivos de Desenvolvimento Sustentável e descubra como o Brasil está contribuindo para um futuro melhor até 2030
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <button onclick="scrollToSection('ods')" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-10 py-4 rounded-full font-semibold text-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-2xl">
+                    Explorar ODS
+                </button>
+                <button onclick="scrollToSection('mapa')" class="border-2 border-white/30 backdrop-blur-sm bg-white/10 px-10 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all duration-300 transform hover:scale-105 shadow-2xl">
+                    Ver Mapa do Brasil
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre o Projeto -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-8 text-gray-800">Sobre o Projeto</h2>
+                <div class="bg-blue-50 rounded-xl p-8 mb-8">                    
+                    <p class="text-lg text-black-700 leading-relaxed mb-6">
+                        Bem-vindo ao nosso projeto de laboratório de direitos humanos, que visa promover a conscientização e a ação 
+                        em torno dos Objetivos de Desenvolvimento Sustentável (ODS) da Agenda 2030. Este projeto responde aos
+                        desafios globais que enfrentamos, buscando engajar a comunidade na construção de um futuro mais justo e equitativo.
+                        <br>
+                        A Agenda 2030, adotada por todos os Estados-membros da ONU, estabelece um plano de ação ambicioso para erradicar 
+                        a pobreza e promover o desenvolvimento sustentável, com 17 ODS e 169 metas. O objetivo é garantir que ninguém 
+                        seja deixado para trás, abordando questões como igualdade de gênero, acesso à educação, saúde de qualidade e 
+                        proteção ambiental. Para conhecer melhor a Agenda, você pode acessar o documento completo.
+                       <br>
+                        Nosso laboratório se dedica a promover educação e conscientização, realizar pesquisas e análises sobre 
+                        os obstáculos à implementação da Agenda 2030 e incentivar a participação ativa da comunidade na busca por 
+                        soluções que atendam às necessidades locais, sempre respeitando os direitos humanos.
+                        <br>
+                        Sua participação é essencial para o sucesso deste projeto. Junte-se a nós na luta por direitos humanos e 
+                        pelo cumprimento da Agenda 2030. Juntos, podemos transformar desafios em oportunidades e 
+                        construir um mundo mais sustentável e igualitário.
+                      </br>
+            </br>
+        </br>
+        </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-6">
+                        <div class="text-4xl mb-4">🌍</div>
+                        <h3 class="font-bold text-lg mb-2">Perspectiva Global</h3>
+                        <p class="text-sm text-gray-600">Análise das relações internacionais e cooperação multilateral</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-4xl mb-4">📚</div>
+                        <h3 class="font-bold text-lg mb-2">Base Acadêmica</h3>
+                        <p class="text-sm text-gray-600">Fundamentação teórica e pesquisa científica</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h3 class="font-bold text-lg mb-2">Impacto Prático</h3>
+                        <p class="text-sm text-gray-600">Aplicação dos conhecimentos para transformação social</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ODS Cards -->
+    <section id="ods" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Os 17 Objetivos de Desenvolvimento Sustentável</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"> 
+
+<!-- ODS 1 - Erradicação da Pobreza -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-1 border-gray-200 hover:border-red-500 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods1.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 1</h3>
+                    <h4 class="font-semibold mb-3 text-center text-red-600">Erradicação da Pobreza</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Acabar com a pobreza em todas as suas formas, em todos os lugares.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/1', '_blank')" class="w-full bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 2 - Fome Zero -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-yellow-500 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods2.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 2</h3>
+                    <h4 class="font-semibold mb-3 text-center text-yellow-600">Fome Zero</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Acabar com a fome, alcançar a segurança alimentar e melhoria da nutrição.</p>                    
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/2', '_blank')" class="w-full bg-yellow-500 text-white py-2 px-4 rounded-lg hover:bg-yellow-600 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 3 - Saúde e Bem-Estar -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-green-500 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods3.webp" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 3</h3>
+                    <h4 class="font-semibold mb-3 text-center text-green-600">Saúde e Bem-Estar</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Assegurar uma vida saudável e promover o bem-estar para todos.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/3', '_blank')" class="w-full bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 4 - Educação de Qualidade -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-red-600 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods4.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 4</h3>
+                    <h4 class="font-semibold mb-3 text-center text-red-700">Educação de Qualidade</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Assegurar a educação inclusiva e equitativa de qualidade.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/4', '_blank')" class="w-full bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 5 - Igualdade de Gênero -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-orange-500 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods5.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 5</h3>
+                    <h4 class="font-semibold mb-3 text-center text-orange-600">Igualdade de Gênero</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Alcançar a igualdade de gênero e empoderar todas as mulheres e meninas.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/5', '_blank')" class="w-full bg-orange-500 text-white py-2 px-4 rounded-lg hover:bg-orange-600 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 6 - Água Potável -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-blue-400 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods6.webp" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 6</h3>
+                    <h4 class="font-semibold mb-3 text-center text-blue-500">Água Potável</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Assegurar a disponibilidade e gestão sustentável da água.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/6', '_blank')" class="w-full bg-blue-400 text-white py-2 px-4 rounded-lg hover:bg-blue-500 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 7 - Energia Limpa -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-yellow-400 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods7.png" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 7</h3>
+                    <h4 class="font-semibold mb-3 text-center text-yellow-500">Energia Limpa</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Assegurar o acesso à energia barata, confiável, sustentável e renovável.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/7', '_blank')" class="w-full bg-yellow-400 text-white py-2 px-4 rounded-lg hover:bg-yellow-500 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 8 - Trabalho Decente -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-red-700 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods8.webp" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 8</h3>
+                    <h4 class="font-semibold mb-3 text-center text-red-800">Trabalho Decente</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Promover o crescimento econômico sustentado, inclusivo e sustentável.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/8', '_blank')" class="w-full bg-red-700 text-white py-2 px-4 rounded-lg hover:bg-red-800 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 9 - Inovação -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-orange-600 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods9.png" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 9</h3>
+                    <h4 class="font-semibold mb-3 text-center text-orange-700">Inovação</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Construir infraestruturas resilientes, promover a industrialização inclusiva.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/9', '_blank')" class="w-full bg-orange-600 text-white py-2 px-4 rounded-lg hover:bg-orange-700 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 10 - Redução das Desigualdades -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-pink-500 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods10.png" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 10</h3>
+                    <h4 class="font-semibold mb-3 text-center text-pink-600">Redução das Desigualdades</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Reduzir a desigualdade dentro dos países e entre eles.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/10', '_blank')" class="w-full bg-pink-500 text-white py-2 px-4 rounded-lg hover:bg-pink-600 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 11 - Cidades Sustentáveis -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-yellow-600 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods11.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 11</h3>
+                    <h4 class="font-semibold mb-3 text-center text-yellow-700">Cidades Sustentáveis</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Tornar as cidades e os assentamentos humanos inclusivos, seguros.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/11', '_blank')" class="w-full bg-yellow-600 text-white py-2 px-4 rounded-lg hover:bg-yellow-700 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 12 - Consumo Responsável -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-yellow-700 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods12.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 12</h3>
+                    <h4 class="font-semibold mb-3 text-center text-yellow-800">Consumo Responsável</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Assegurar padrões de produção e de consumo sustentáveis.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/12', '_blank')" class="w-full bg-yellow-700 text-white py-2 px-4 rounded-lg hover:bg-yellow-800 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 13 - Ação Contra Mudança do Clima -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-green-600 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods13.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 13</h3>
+                    <h4 class="font-semibold mb-3 text-center text-green-700">Ação Contra Mudança do Clima</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Tomar medidas urgentes para combater a mudança climática.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/13', '_blank')" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 14 - Vida na Água -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-blue-500 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods14.png" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 14</h3>
+                    <h4 class="font-semibold mb-3 text-center text-blue-600">Vida na Água</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Conservação e uso sustentável dos oceanos, dos mares.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/14', '_blank')" class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 15 - Vida Terrestre -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-green-700 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods15.png" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 15</h3>
+                    <h4 class="font-semibold mb-3 text-center text-green-800">Vida Terrestre</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Proteger, recuperar e promover o uso sustentável dos ecossistemas terrestres.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/15', '_blank')" class="w-full bg-green-700 text-white py-2 px-4 rounded-lg hover:bg-green-800 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 16 - Paz e Justiça -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-blue-600 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods16.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 16</h3>
+                    <h4 class="font-semibold mb-3 text-center text-blue-700">Paz e Justiça</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Promover sociedades pacíficas e inclusivas para o desenvolvimento sustentável.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/16', '_blank')" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+
+                <!-- ODS 17 - Parcerias -->
+                <div class="ods-card bg-white text-gray-800 p-6 rounded-xl shadow-lg cursor-pointer border-2 border-gray-200 hover:border-blue-800 transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-xl flex items-center justify-center text-2xl"><img src="img/ods17.jpg" class="img"></div>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-center">ODS 17</h3>
+                    <h4 class="font-semibold mb-3 text-center text-blue-900">Parcerias</h4>
+                    <p class="text-sm text-gray-600 text-center mb-4">Fortalecer os meios de implementação e revitalizar a parceria global.</p>
+                    <button onclick="window.open('https://brasil.un.org/pt-br/sdgs/17', '_blank')" class="w-full bg-blue-800 text-white py-2 px-4 rounded-lg hover:bg-blue-900 transition-colors font-medium">
+                        Saiba Mais
+                    </button>
+                </div>
+           </div>
+        </div>
+    </section>
+
+    <!-- Mapa Interativo do Brasil -->
+    <section id="mapa" class="py-20 bg-gradient-to-br from-slate-50 to-blue-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">ODS no Brasil</h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Explore as iniciativas sustentáveis em cada município</p>
+            <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-8xl mx-auto">                
+                    <div class="relative">
+                         <h1 class="text-center text-gray-1000 mb-5 text-4x1">Mapa Interativo - Índice de Desenvolvimento Sustentável das Cidades (IDSC-BR)</h1>
+<div class="mapa">
+    <iframe src="https://idsc.cidadessustentaveis.org.br/map" title="Mapa Interativo IDSC"></iframe>
+</div>
+
+<style>
+    .mapa {
+        margin: 20px 0;
+    }
+    iframe {
+        width: 100%;
+        height: 600px; /* Ajuste a altura conforme necessário */
+        border: none;
+    }
+</style>
+                </div>             
+        </div>                   
+      </div>    
+</div> 
+    <!-- Seção Interativa -->
+    <section id="interativo" class="py-20 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Experiências Interativas</h2>
+            <p class="text-center text-gray-600 mb-12 text-lg">Explore, aprenda e calcule seu impacto nos ODS</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white rounded-2xl p-8 shadow-2xl border border-purple-100 hover:shadow-3xl transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-3 rounded-xl mr-4">
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Jogo da Memória dos ODS</h3>
+                    </div>
+                    <div id="memory-game" class="grid grid-cols-4 gap-3 mb-8">
+                        <!-- Memory game cards will be generated by JavaScript -->
+                    </div>
+                    <div class="text-center">
+                        <button onclick="startMemoryGame()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            Novo Jogo
+                        </button>
+                        <p class="mt-3 text-gray-600">Encontre os pares dos ODS e teste sua memória!</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-2xl border border-green-100 hover:shadow-3xl transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-green-500 to-emerald-600 p-3 rounded-xl mr-4">
+                            <span class="text-2xl">📊</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Calculadora de Impacto</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 text-gray-700">Quantos banhos você toma por dia?</label>
+                            <input type="number" id="baths" class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="Ex: 2" min="1" max="10">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 text-gray-700">Em média, quantos minutos você gasta em cada banho?</label>
+                            <input type="number" id="minutes" class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="Ex: 10" min="1" max="60">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 text-gray-700">Quantos quilômetros você percorre por dia para ir ao trabalho, escola ou faculdade?</label>
+                            <input type="number" id="distance" class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="Ex: 20" min="0">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 text-gray-700">Qual é o meio de transporte utilizado?</label>
+                            <select id="transport" class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors">
+                                <option value="">Selecione o transporte</option>
+                                <option value="carro">Carro</option>
+                                <option value="onibus">Ônibus</option>
+                                <option value="bicicleta">Bicicleta</option>
+                                <option value="metro">Metrô</option>
+                                <option value="moto">Moto</option>
+                                <option value="pe">A pé</option>
+                                <option value="uber">Uber/Taxi</option>
+                            </select>
+                        </div>
+                        <button onclick="calculateImpact()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-4 rounded-xl font-semibold text-lg hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            Calcular Meu Impacto 🌱
+                        </button>
+                        <div id="impact-result" class="mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl hidden border border-green-200">
+                            <!-- Results will be shown here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Interativo -->
+    <section id="quiz" class="py-16 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">🧠 Quiz dos ODS</h2>
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-gray-600">Progresso</span>
+                        <span class="text-sm font-medium text-gray-600"><span id="current-question">1</span>/5</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="progress-bar" class="progress-bar bg-blue-600 h-2 rounded-full" style="width: 20%"></div>
+                    </div>
+                </div>
+                
+                <div id="quiz-container">
+                    <h3 id="question-text" class="text-xl font-semibold mb-6"></h3>
+                    <div id="options-container" class="space-y-3">
+                        <!-- Quiz options will be generated by JavaScript -->
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button id="next-button" onclick="nextQuestion()" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors hidden">
+                            Próxima Pergunta
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="quiz-results" class="text-center hidden">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold mb-4">Quiz Concluído!</h3>
+                    <p class="text-lg mb-6">Você acertou <span id="final-score"></span> de 5 perguntas!</p>
+                    <button onclick="restartQuiz()" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                        Jogar Novamente
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">UFRRJ</h3>
+                    <p class="text-gray-300 mb-4">Universidade Federal Rural do Rio de Janeiro</p>
+                    <p class="text-sm text-gray-400">Laboratório de Direitos Humanos</p>
+                    <p class="text-sm text-gray-400">Docente Maria Villareal</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Saiba Mais</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="https://brasil.un.org/pt-br/91863-agenda-2030-para-o-desenvolvimento-sustent%C3%A1vel" target="_blank" class="hover:text-white transition-colors">ONU - Agenda 2030</a></li>
+                        <li><a href="https://www.cepal.org/pt-br/topicos/agenda-2030-o-desenvolvimento-sustentavel/objetivos-desarrollo-sostenible-ods" target="_blank" class="hover:text-white transition-colors">CEPAL</a></li>
+                        <li><a href="https://www.gov.br/secretariageral/pt-br/cnods/agenda-2030" target="_blank" class="hover:text-white transition-colors">Governo Federal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Instagram</h3>
+                    <div class="space-y-2 text-gray-300">  
+                        <a href="https://www.instagram.com/conhecendo_agenda2030" target="_blank" class="text-sm">@conhecendo_agenda2030</span>
+                        </p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Discentes</h3>
+                    <div class="text-sm text-gray-300 space-y-1 max-h-32 overflow-y-auto">
+                        <p>• Pessoa1</p>
+                        <p>• Pessoa2</p>
+                        <p>• Pessoa3</p>
+                        <p>• Pessoa4</p>
+                        <p>• Pessoa5</p>
+                        <p>• Pessoa6</p>
+                        <p>• Pessoa7</p>
+                        <p>• Pessoa8</p>
+                        <p>• Pessoa9</p>
+                        <p>• Pessoa10</p>
+                        <p>• Pessoa11</p>
+                        <p>• Pessoa12</p>
+                        <p>• Pessoa13</p>
+                        <p>• Pessoa14</p>
+                        <p>• Pessoa15</p>
+                        <p>• Pessoa16</p>
+                        <p>• Pessoa17</p>
+                        <p>• Pessoa18</p>
+                        <p>• Pessoa19</p>
+                        <p>• Pessoa20</p>
+                        <p>• Pessoa21</p>
+                        <p>• Pessoa22</p>
+                        <p>• Pessoa23</p>
+                        <p>• Pessoa24</p>
+                        <p>• Pessoa25</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2025 UFRRJ - Laboratório de Direitos Humanos. Projeto educativo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ODS Data with SVG icons
+        const odsData = [
+            { id: 1, title: "Erradicação da Pobreza", color: "bg-red-500", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#E5243B"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">1</text><path d="M20,40 L80,40 L75,70 L25,70 Z" fill="white"/><circle cx="35" cy="55" r="3" fill="#E5243B"/><circle cx="50" cy="55" r="3" fill="#E5243B"/><circle cx="65" cy="55" r="3" fill="#E5243B"/></svg>`, description: "Acabar com a pobreza em todas as suas formas, em todos os lugares." },
+            { id: 2, title: "Fome Zero", color: "bg-yellow-500", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#DDA63A"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">2</text><path d="M30,45 Q50,35 70,45 L70,65 Q50,75 30,65 Z" fill="white"/><circle cx="40" cy="55" r="2" fill="#DDA63A"/><circle cx="50" cy="50" r="2" fill="#DDA63A"/><circle cx="60" cy="55" r="2" fill="#DDA63A"/></svg>`, description: "Acabar com a fome, alcançar a segurança alimentar e melhoria da nutrição." },
+            { id: 3, title: "Saúde e Bem-Estar", color: "bg-green-500", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#4C9F38"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">3</text><path d="M40,40 L60,40 L60,50 L70,50 L70,60 L60,60 L60,70 L40,70 L40,60 L30,60 L30,50 L40,50 Z" fill="white"/></svg>`, description: "Assegurar uma vida saudável e promover o bem-estar para todos." },
+            { id: 4, title: "Educação de Qualidade", color: "bg-red-600", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#C5192D"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">4</text><rect x="25" y="40" width="50" height="30" fill="white"/><rect x="30" y="45" width="40" height="2" fill="#C5192D"/><rect x="30" y="50" width="40" height="2" fill="#C5192D"/><rect x="30" y="55" width="40" height="2" fill="#C5192D"/><rect x="30" y="60" width="40" height="2" fill="#C5192D"/></svg>`, description: "Assegurar a educação inclusiva e equitativa de qualidade." },
+            { id: 5, title: "Igualdade de Gênero", color: "bg-orange-500", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#FF3A21"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">5</text><circle cx="40" cy="50" r="8" fill="white"/><path d="M40,58 L40,70" stroke="white" stroke-width="3"/><circle cx="60" cy="50" r="8" fill="white"/><path d="M60,58 L60,65 M55,70 L65,70" stroke="white" stroke-width="3"/></svg>`, description: "Alcançar a igualdade de gênero e empoderar todas as mulheres e meninas." },
+            { id: 6, title: "Água Potável", color: "bg-blue-400", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#26BDE2"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">6</text><path d="M50,40 Q40,50 50,60 Q60,50 50,40" fill="white"/><circle cx="45" cy="52" r="2" fill="#26BDE2"/></svg>`, description: "Assegurar a disponibilidade e gestão sustentável da água." },
+            { id: 7, title: "Energia Limpa", color: "bg-yellow-400", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#FCC30B"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">7</text><circle cx="50" cy="55" r="12" fill="white"/><path d="M50,43 L55,55 L50,67 L45,55 Z" fill="#FCC30B"/></svg>`, description: "Assegurar o acesso à energia barata, confiável, sustentável e renovável." },
+            { id: 8, title: "Trabalho Decente", color: "bg-red-700", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#A21942"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">8</text><path d="M30,45 L70,45 L65,65 L35,65 Z" fill="white"/><rect x="40" y="50" width="20" height="3" fill="#A21942"/><rect x="40" y="55" width="20" height="3" fill="#A21942"/></svg>`, description: "Promover o crescimento econômico sustentado, inclusivo e sustentável." },
+            { id: 9, title: "Inovação", color: "bg-orange-600", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#FD6925"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">9</text><rect x="25" y="45" width="50" height="20" fill="white"/><rect x="30" y="40" width="5" height="30" fill="white"/><rect x="45" y="35" width="5" height="35" fill="white"/><rect x="60" y="40" width="5" height="30" fill="white"/></svg>`, description: "Construir infraestruturas resilientes, promover a industrialização inclusiva." },
+            { id: 10, title: "Redução das Desigualdades", color: "bg-pink-500", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#DD1367"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">10</text><rect x="25" y="45" width="8" height="20" fill="white"/><rect x="38" y="50" width="8" height="15" fill="white"/><rect x="51" y="55" width="8" height="10" fill="white"/><rect x="64" y="60" width="8" height="5" fill="white"/></svg>`, description: "Reduzir a desigualdade dentro dos países e entre eles." },
+            { id: 11, title: "Cidades Sustentáveis", color: "bg-yellow-600", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#FD9D24"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">11</text><rect x="25" y="50" width="12" height="20" fill="white"/><rect x="42" y="45" width="12" height="25" fill="white"/><rect x="59" y="40" width="12" height="30" fill="white"/><rect x="28" y="53" width="6" height="6" fill="#FD9D24"/><rect x="45" y="48" width="6" height="6" fill="#FD9D24"/><rect x="62" y="43" width="6" height="6" fill="#FD9D24"/></svg>`, description: "Tornar as cidades e os assentamentos humanos inclusivos, seguros." },
+            { id: 12, title: "Consumo Responsável", color: "bg-yellow-700", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#BF8B2E"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">12</text><path d="M35,45 Q50,40 65,45 Q60,60 50,65 Q40,60 35,45" fill="white"/><path d="M45,50 Q50,48 55,50 Q52,58 50,60 Q48,58 45,50" fill="#BF8B2E"/></svg>`, description: "Assegurar padrões de produção e de consumo sustentáveis." },
+            { id: 13, title: "Ação Contra Mudança do Clima", color: "bg-green-600", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#3F7E44"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">13</text><circle cx="50" cy="55" r="15" fill="white"/><path d="M40,50 Q50,45 60,50 Q55,60 50,65 Q45,60 40,50" fill="#3F7E44"/></svg>`, description: "Tomar medidas urgentes para combater a mudança climática." },
+            { id: 14, title: "Vida na Água", color: "bg-blue-500", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#0A97D9"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">14</text><path d="M25,55 Q50,45 75,55 Q50,65 25,55" fill="white"/><circle cx="40" cy="55" r="3" fill="#0A97D9"/><circle cx="60" cy="55" r="3" fill="#0A97D9"/></svg>`, description: "Conservação e uso sustentável dos oceanos, dos mares." },
+            { id: 15, title: "Vida Terrestre", color: "bg-green-700", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#56C02B"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">15</text><rect x="47" y="45" width="6" height="20" fill="white"/><circle cx="50" cy="45" r="8" fill="white"/><path d="M42,40 L50,35 L58,40" fill="#56C02B"/></svg>`, description: "Proteger, recuperar e promover o uso sustentável dos ecossistemas terrestres." },
+            { id: 16, title: "Paz e Justiça", color: "bg-blue-600", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#00689D"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">16</text><rect x="35" y="45" width="30" height="20" fill="white"/><rect x="47" y="40" width="6" height="30" fill="white"/><circle cx="50" cy="52" r="5" fill="#00689D"/></svg>`, description: "Promover sociedades pacíficas e inclusivas para o desenvolvimento sustentável." },
+            { id: 17, title: "Parcerias", color: "bg-blue-800", icon: `<svg viewBox="0 0 100 100" class="w-12 h-12"><rect width="100" height="100" fill="#19486A"/><text x="50" y="30" text-anchor="middle" fill="white" font-size="16" font-weight="bold">17</text><circle cx="35" cy="50" r="8" fill="white"/><circle cx="50" cy="50" r="8" fill="white"/><circle cx="65" cy="50" r="8" fill="white"/><path d="M43,50 L57,50" stroke="#19486A" stroke-width="2"/></svg>`, description: "Fortalecer os meios de implementação e revitalizar a parceria global." }
+        ];
+
+        
+    
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Quantos são os Objetivos de Desenvolvimento Sustentável (ODS)?",
+                options: ["15", "17", "20", "25"],
+                correct: 1
+            },
+            {
+                question: "Qual é o prazo para alcançar os ODS?",
+                options: ["2025", "2030", "2035", "2040"],
+                correct: 1
+            },
+            {
+                question: "Qual ODS trata da igualdade de gênero?",
+                options: ["ODS 3", "ODS 5", "ODS 8", "ODS 10"],
+                correct: 1
+            },
+            {
+                question: "O que significa 'Fome Zero'?",
+                options: ["Reduzir a fome pela metade", "Acabar com a fome completamente", "Controlar os preços dos alimentos", "Aumentar a produção agrícola"],
+                correct: 1
+            },
+            {
+                question: "Qual ODS foca na preservação dos oceanos?",
+                options: ["ODS 13", "ODS 14", "ODS 15", "ODS 16"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupMapInteraction();
+            initializeQuiz();
+            startMemoryGame();
+        });
+
+        // Generate ODS cards - now replaced with static HTML
+
+        // Setup map interaction
+        function setupMapInteraction() {
+            const estados = document.querySelectorAll('.estado');
+            const tooltip = document.getElementById('tooltip');
+
+            estados.forEach(estado => {
+                estado.addEventListener('mouseenter', function(e) {
+                    const estadoName = this.getAttribute('data-estado');
+                    const data = estadosData[estadoName];
+                    
+                    if (data) {
+                        tooltip.innerHTML = `
+                            <h4 class="font-bold text-blue-600 mb-2">${data.title}</h4>
+                            <p class="text-sm text-gray-600">${data.content}</p>
+                        `;
+                        tooltip.style.opacity = '1';
+                    }
+                });
+
+                estado.addEventListener('mousemove', function(e) {
+                    tooltip.style.left = e.pageX + 10 + 'px';
+                    tooltip.style.top = e.pageY - 10 + 'px';
+                });
+
+                estado.addEventListener('mouseleave', function() {
+                    tooltip.style.opacity = '0';
+                });
+            });
+        }
+
+        // Memory game functions
+        function startMemoryGame() {
+            const gameContainer = document.getElementById('memory-game');
+            const selectedOds = odsData.slice(0, 8);
+            const odsCards = selectedOds.map(ods => ({ number: ods.id }));
+            memoryCards = [...odsCards, ...odsCards].sort(() => Math.random() - 0.5);
+            flippedCards = [];
+            matchedPairs = 0;
+            
+            gameContainer.innerHTML = '';
+            
+            memoryCards.forEach((cardData, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-200 rounded-xl h-24 flex flex-col items-center justify-center cursor-pointer text-lg font-bold transition-all duration-300 hover:shadow-lg hover:scale-105';
+                card.dataset.index = index;
+                card.dataset.number = cardData.number;
+                card.innerHTML = '<div class="text-2xl">?</div>';
+                card.addEventListener('click', flipCard);
+                gameContainer.appendChild(card);
+            });
+        }
+
+        function flipCard(e) {
+            const card = e.target.closest('.cursor-pointer');
+            const index = parseInt(card.dataset.index);
+            
+            if (flippedCards.length < 2 && !flippedCards.includes(index) && !card.classList.contains('matched')) {
+                const odsIcon = odsData.find(ods => ods.id == card.dataset.number).icon;
+                card.innerHTML = `<div class="text-xs font-bold mb-1">ODS ${card.dataset.number}</div><div class="flex justify-center">${odsIcon.replace('w-12 h-12', 'w-8 h-8')}</div>`;
+                card.classList.add('bg-gradient-to-br', 'from-white', 'to-blue-50', 'border-blue-500', 'shadow-lg');
+                flippedCards.push(index);
+                
+                if (flippedCards.length === 2) {
+                    setTimeout(checkMatch, 1000);
+                }
+            }
+        }
+
+        function checkMatch() {
+            const [first, second] = flippedCards;
+            const firstCard = document.querySelector(`[data-index="${first}"]`);
+            const secondCard = document.querySelector(`[data-index="${second}"]`);
+            
+            if (firstCard.dataset.number === secondCard.dataset.number) {
+                firstCard.classList.add('matched', 'bg-gradient-to-br', 'from-green-100', 'to-emerald-100', 'border-green-500', 'shadow-lg');
+                secondCard.classList.add('matched', 'bg-gradient-to-br', 'from-green-100', 'to-emerald-100', 'border-green-500', 'shadow-lg');
+                matchedPairs++;
+                
+                if (matchedPairs === 8) {
+                    setTimeout(() => alert('Parabéns! Você encontrou todos os pares! 🎉'), 500);
+                }
+            } else {
+                firstCard.innerHTML = '<div class="text-2xl">?</div>';
+                secondCard.innerHTML = '<div class="text-2xl">?</div>';
+                firstCard.classList.remove('bg-gradient-to-br', 'from-white', 'to-blue-50', 'border-blue-500', 'shadow-lg');
+                secondCard.classList.remove('bg-gradient-to-br', 'from-white', 'to-blue-50', 'border-blue-500', 'shadow-lg');
+            }
+            
+            flippedCards = [];
+        }
+
+        // Function to generate personalized water tips
+        function getWaterTip(minutes, baths, yearlyWaterUse) {
+            if (minutes <= 5) {
+                return "Excelente! Você já tem banhos bem eficientes. Continue assim!";
+            } else if (minutes <= 10) {
+                const savings = (2 * baths * 12 * 365);
+                return `Reduzir apenas 2 minutos no banho economizaria ${savings.toLocaleString()} litros por ano!`;
+            } else if (minutes <= 15) {
+                const savings = (5 * baths * 12 * 365);
+                return `Que tal tentar banhos de 10 minutos? Você economizaria ${savings.toLocaleString()} litros por ano!`;
+            } else {
+                const savings = ((minutes - 10) * baths * 12 * 365);
+                return `Banhos de 10 minutos economizariam ${savings.toLocaleString()} litros por ano - uma grande diferença!`;
+            }
+        }
+
+        // Impact calculator
+        function calculateImpact() {
+            const baths = parseInt(document.getElementById('baths').value) || 0;
+            const minutes = parseInt(document.getElementById('minutes').value) || 0;
+            const distance = parseInt(document.getElementById('distance').value) || 0;
+            const transport = document.getElementById('transport').value;
+            const resultDiv = document.getElementById('impact-result');
+            
+            // Cálculos de água
+            const dailyWaterUse = baths * minutes * 12; // 12 litros por minuto
+            const yearlyWaterUse = dailyWaterUse * 365;
+            const poolsEquivalent = Math.round(yearlyWaterUse / 50000); // piscinas olímpicas
+            
+            // Cálculos de transporte (CO2 por km)
+            const transportEmissions = {
+                'carro': 0.12, // kg CO2 por km
+                'onibus': 0.05,
+                'bicicleta': 0,
+                'metro': 0.03,
+                'moto': 0.08,
+                'pe': 0,
+                'uber': 0.15
+            };
+            
+            const dailyCO2 = distance * (transportEmissions[transport] || 0);
+            const yearlyCO2 = dailyCO2 * 250; // dias úteis por ano
+            const treesNeeded = Math.round(yearlyCO2 / 22); // árvores necessárias para compensar
+            
+            // Mensagens por tipo de transporte
+            const transportMessages = {
+                'carro': 'Considere usar transporte público ou bicicleta!',
+                'onibus': 'Ótima escolha! Transporte coletivo reduz emissões.',
+                'bicicleta': 'Excelente! Zero emissões e exercício físico.',
+                'metro': 'Muito bom! Transporte eficiente e limpo.',
+                'moto': 'Considere alternativas mais sustentáveis.',
+                'pe': 'Perfeito! Zero emissões e muito saudável.',
+                'uber': 'Tente usar transporte público quando possível.'
+            };
+            
+            resultDiv.innerHTML = `
+                <h4 class="font-bold text-green-700 mb-3">Seu Impacto Anual:</h4>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="bg-blue-50 p-3 rounded">
+                        <p class="font-semibold text-blue-700">💧 Água no Banho</p>
+                        <p><strong>${yearlyWaterUse.toLocaleString()}</strong> litros/ano</p>
+                        <p class="text-xs text-blue-600">≈ ${poolsEquivalent} piscinas olímpicas</p>
+                    </div>
+                    <div class="bg-orange-50 p-3 rounded">
+                        <p class="font-semibold text-orange-700">🚗 Transporte</p>
+                        <p><strong>${yearlyCO2.toFixed(1)}</strong> kg CO₂/ano</p>
+                        <p class="text-xs text-orange-600">≈ ${treesNeeded} árvores para compensar</p>
+                    </div>
+                </div>
+                <div class="mt-3 p-3 bg-yellow-50 rounded">
+                    <p class="text-sm text-yellow-700">
+                        💧 <strong>Dica Água:</strong> ${getWaterTip(minutes, baths, yearlyWaterUse)}
+                    </p>
+                </div>
+                ${transport ? `<div class="mt-2 p-3 bg-green-50 rounded">
+                    <p class="text-sm text-green-700">
+                        🚲 <strong>Transporte:</strong> ${transportMessages[transport]}
+                    </p>
+                </div>` : ''}
+                <p class="text-sm text-green-600 mt-2 text-center font-medium">Continue assim! Cada ação conta para os ODS! 🌱</p>
+            `;
+            resultDiv.classList.remove('hidden');
+        }
+
+        // Quiz functions
+        function initializeQuiz() {
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option w-full p-4 text-left border-2 border-gray-200 rounded-lg hover:border-blue-300 transition-colors';
+                button.textContent = option;
+                button.onclick = () => selectAnswer(index, button);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('next-button').classList.add('hidden');
+        }
+
+        function selectAnswer(selectedIndex, button) {
+            const question = quizQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, index) => {
+                option.disabled = true;
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (selectedIndex === question.correct) {
+                score++;
+            }
+            
+            document.getElementById('next-button').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < quizQuestions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            showQuestion();
+        }
+
+        // Utility functions
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96ad14bfd6b2f19c',t:'MTc1NDQ2ODA3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
